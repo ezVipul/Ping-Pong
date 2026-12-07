@@ -1,66 +1,53 @@
-# Ping-Pong
+# Ping-Pong Pro — 3D Table Tennis
 
-<p id="description">A modern Pong-style arcade game built with HTML5 Canvas and JavaScript featuring smooth gameplay a responsive UI and a polished design. This project reimagines the classic ping-pong game with a clean interface custom fonts and interactive elements.</p>
-
-<h2>Checkout our game's preview here </h2>
-
-[https://ping-pong-nu.vercel.app/](https://ping-pong-nu.vercel.app/)
+An immersive, ultra-realistic 3D table tennis championship experience built with **Three.js (WebGL2 PBR)**, **240Hz fixed-timestep spin physics**, **articulated human athletes**, **adaptive AI opponents**, **cinematic slow-motion replays**, and **synthesized Web Audio acoustics**, while preserving the original interactive logo reset flow, custom font (`MyFont.ttf`), and intuitive mouse accessibility.
 
 ---
 
-## Features 
+## Key Features
 
-- **Classic Gameplay**: Enjoy the traditional ping pong experience with smooth ball and paddle mechanics.  
-- **Custom Font**: The game uses a custom `.ttf` font for a unique style.  
-- **Score Tracking**: Real-time left and right player scoring.  
-- **Interactive Logo**: Click the logo to reset the game.
-- **Stylish UI**:  
-  - Gradient background  
-  - Canvas with border and shadow  
-  - Logo with border, shadow, and hover animation  
-- **Reset Confirmation**: Prevent accidental resets with a confirmation dialog when clicking the logo.  
-
----
-
-## Tech Stack
-
-- **HTML** – for rendering the game  
-- **CSS** – for styling, animations, gradients, tooltips  
-- **JavaScript** – for game logic, paddle movement, collision detection, score updates  
-
+- **Realistic 3D Rackets & Articulated Human Players**: Hierarchical skeletal player rigs with smooth 2-bone analytical arm IK, athletic stance & footwork gait, torso wind-up, non-playing balance & serve-toss arm, and 5-ply laminated wood/carbon rackets with micro-pimpled red/black rubber.
+- **Championship 3D Arena**: ITTF-calibrated table (`2.74m × 1.525m × 0.76m`), deformable nylon net mesh, overhead lighting rig with soft shadows, volumetric spotlight beams, glossy court flooring with planar reflections, LED stadium scoreboard, and animated instanced spectators.
+- **True 240Hz Ball Physics & Spin**: Gravity, quadratic aerodynamic drag, Magnus spin lift/curve (topspin dip, backspin float, sidespin curve), hollow-sphere Coulomb bounce friction, edge-ball deflections, and net-tape clips.
+- **Intelligent AI & Adaptive Difficulty**: 4 distinct tiers (`Beginner`, `Intermediate`, `Pro`, `Legend`) plus `Adaptive` mode that scales reaction latency, spin reading, corner placement, smashes, and defensive chops in real time.
+- **Shot Variety & Serving**: Forehand loops, backhand drives, high smashes, defensive backspin chops, sidespin curves, and authentic 2-bounce ITTF serving with net **LET** detection.
+- **Camera Angles & Slow-Motion Replays**: 4 camera presets (`Pro Behind`, `TV Broadcast`, `Court Side`, `Dynamic Action`) with live ball tracking and automatic `0.30x` slow-motion replays for smashes, edge balls, long rallies, and match points.
+- **Synthesized Web Audio**: Velocity-scaled racket knocks & rubber brushes, stereo-panned table bounces, net clips, stadium ambience, and dynamic crowd reactions.
+- **Minimalist Broadcast HUD & Local 2P Multiplayer**: Live set/point scoreboard, service indicator, shot speed telemetry, match statistics drawer, reset confirmation via interactive top-left logo, and `1P vs AI` or `2P Local` modes.
 
 ---
 
-## Project Structure
+## Controls
 
-``` 
-Ping-Pong/
-├── index.html
-├── style.css
-├── game.js
-├── assets/
-├── MyFont.ttf 
-└── logo.png
+### 1P vs AI
+- **Move**: Mouse (or `W A S D`)
+- **Topspin / Power Smash**: Hold/Release Left Click or `Space` (or fast mouse flick)
+- **Defensive Backspin Chop**: Hold Right Click or `Shift` / `E`
+- **Sidespin**: `Q` / `R` (or lateral mouse flick)
+- **Serve**: Click or `Space`
+
+### 2P Local Multiplayer
+- **Player 1**: `W A S D` + `Space` (Smash/Serve) / `Left Shift` (Chop)
+- **Player 2**: `Arrow Keys` + `Enter` or `/` (Smash/Serve) / `Right Shift` or `.` (Chop)
+
+### Shortcuts
+- `C`: Cycle Camera Angle (`Pro Behind` / `TV Broadcast` / `Court Side` / `Dynamic Action`)
+- `M`: Mute / Unmute Audio
+- `P` or `Esc`: Pause / Resume
+
+---
+
+## Getting Started
+
+```bash
+npm install
+npm start
 ```
 
----
+Open the local URL printed by Vite (typically `http://localhost:5173/`).
 
-## Screenshots
-
-### Logo
-
-
-<img width="768" height="768" alt="logo" src="https://github.com/user-attachments/assets/6040f1e0-5fc5-4504-992e-a6b12659408e" />
-
-### Gameplay
-
-
-<img width="1919" height="867" alt="Screenshot 2025-09-07 042113" src="https://github.com/user-attachments/assets/8bcdd02c-0b7f-40ed-b07e-bc0c7fb0e64e" />
-
-### Game reset
-
-
-<img width="554" height="177" alt="Screenshot 2025-09-07 042140" src="https://github.com/user-attachments/assets/3769e7ef-d7f0-4908-b859-8f7520df24fc" />
-
----
-
+### Scripts
+- `npm start` / `npm run dev` — Start Vite development server
+- `npm run build` — Build production bundle into `dist/`
+- `npm run preview` — Preview production build locally
+- `npm test` — Run physics, rules, AI, and simulation tests (Vitest)

@@ -2,40 +2,266 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Ping Pong Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ping Pong Pro — 3D Table Tennis</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h2>Ping Pong Game</h2>
-
-  <!-- Logo with tooltip -->
-  <div class="logo" id="gameLogo">
+  <!-- Preserved interactive logo with cursor-following tooltip & reset confirmation -->
+  <button class="logo" id="gameLogo" type="button" title="Click to reset match">
     <img src="assets/logo.png" alt="Ping Pong Logo">
+    <span class="logo-title">PING PONG <span class="pro-tag">PRO</span></span>
     <span class="tooltip" id="logoTooltip">Game reset</span>
-  </div>
+  </button>
 
-  <!-- Game container -->
+  <!-- 3D WebGL Game Viewport -->
   <div id="game-container">
-    <canvas id="pongCanvas" width="800" height="500"></canvas>
+    <canvas id="pongCanvas"></canvas>
   </div>
 
-  <script src="game.js"></script>
+  <!-- Top Center Commercial Broadcast Scorebug -->
+  <header class="hud-scorebug" id="scorebug" aria-live="polite">
+    <div class="scorebug-main">
+      <div class="sb-side p1">
+        <span class="serve-dot" id="p1ServeDot" title="Serving"></span>
+        <span class="player-name" id="p1NameLabel">PLAYER 1</span>
+        <span class="sets-box" id="p1SetsLabel" title="Sets Won">0</span>
+        <span class="pts-box" id="p1ScoreLabel">0</span>
+      </div>
+
+      <div class="sb-side p2">
+        <span class="pts-box" id="p2ScoreLabel">0</span>
+        <span class="sets-box" id="p2SetsLabel" title="Sets Won">0</span>
+        <span class="player-name" id="p2NameLabel">CLUB PRO</span>
+        <span class="serve-dot" id="p2ServeDot" title="Serving"></span>
+      </div>
+    </div>
+
+    <div class="scorebug-sub">
+      <span class="match-phase-tag" id="matchPhaseTag">GAME 1 • BEST OF 3</span>
+      <span class="rally-telemetry" id="telemetryLabel">CLICK OR SPACE TO SERVE</span>
+    </div>
+  </header>
+
+  <!-- Top Right Minimalist Controls with Monochrome SVG Icons -->
+  <nav class="hud-controls" aria-label="Game controls">
+    <button class="hud-btn" id="btnCamera" type="button" title="Cycle Camera (C)">
+      <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M23 7l-7 5 7 5V7z"></path>
+        <rect x="1" y="5" width="15" height="14" rx="2"></rect>
+      </svg>
+      <span class="btn-text" id="cameraLabel">Pro Behind</span>
+    </button>
+
+    <button class="hud-btn" id="btnSound" type="button" title="Toggle Audio (M)">
+      <svg class="ui-svg" id="soundSvgOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg class="ui-svg hidden" id="soundSvgOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <span class="btn-text">Audio</span>
+    </button>
+
+    <button class="hud-btn" id="btnStats" type="button" title="Match Statistics">
+      <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="20" x2="18" y2="10"></line>
+        <line x1="12" y1="20" x2="12" y2="4"></line>
+        <line x1="6" y1="20" x2="6" y2="14"></line>
+      </svg>
+      <span class="btn-text">Stats</span>
+    </button>
+
+    <button class="hud-btn" id="btnSettings" type="button" title="Match Setup">
+      <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="4" y1="21" x2="4" y2="14"></line>
+        <line x1="4" y1="10" x2="4" y2="3"></line>
+        <line x1="12" y1="21" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12" y2="3"></line>
+        <line x1="20" y1="21" x2="20" y2="16"></line>
+        <line x1="20" y1="12" x2="20" y2="3"></line>
+        <line x1="1" y1="14" x2="7" y2="14"></line>
+        <line x1="9" y1="8" x2="15" y2="8"></line>
+        <line x1="17" y1="16" x2="23" y2="16"></line>
+      </svg>
+      <span class="btn-text">Setup</span>
+    </button>
+
+    <button class="hud-btn icon-only" id="btnPause" type="button" title="Pause / Resume (P)">
+      <svg class="ui-svg" id="pauseSvg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+        <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+      </svg>
+      <svg class="ui-svg hidden" id="playSvg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Dynamic Center Callout Banner -->
+  <div class="callout-banner" id="calloutBanner" aria-hidden="true"></div>
+
+  <!-- Slow-Motion Replay Chyron -->
+  <div class="replay-chyron hidden" id="replayChyron">
+    <span class="rec-dot"></span>
+    <span id="replayLabel">SLOW-MO REPLAY</span>
+    <span class="replay-skip">Click or Space to skip</span>
+  </div>
+
+  <!-- Bottom Minimalist Shot Charge & Controls Pill -->
+  <footer class="hud-footer">
+    <div class="charge-meter-wrap idle" id="chargeMeterWrap">
+      <span class="charge-label" id="shotModeBadge">DRIVE</span>
+      <div class="charge-track">
+        <div class="charge-fill" id="chargeFill"></div>
+      </div>
+    </div>
+    <div class="controls-hint" id="controlsHint">
+      <span>Move <b>Mouse / WASD</b></span>
+      <span>Smash &amp; Serve <b>Click / Space</b></span>
+      <span>Chop <b>Right Click / Shift</b></span>
+      <span>Camera <b>C</b></span>
+    </div>
+  </footer>
+
+  <!-- Match Setup / Landing Overlay -->
+  <div class="modal-backdrop landing-mode" id="setupModal">
+    <div class="surface-modal setup-modal" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+      <div class="landing-brand">
+        <img src="assets/logo.png" alt="" class="landing-emblem">
+        <div>
+          <span class="landing-kicker">ITTF REGULATION • 3D SIMULATION</span>
+          <h1 id="setupTitle">PING PONG PRO</h1>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <div class="setup-group">
+          <label>Mode</label>
+          <div class="pill-row" id="modeSelector">
+            <button type="button" class="seg-btn active" data-value="1p">Single Match</button>
+            <button type="button" class="seg-btn" data-value="2p">2P Local</button>
+          </div>
+        </div>
+
+        <div class="setup-group" id="aiDifficultyGroup">
+          <label>Opponent Tier</label>
+          <div class="pill-row wrap" id="difficultySelector">
+            <button type="button" class="seg-btn" data-value="beginner">Amateur</button>
+            <button type="button" class="seg-btn active" data-value="intermediate">Club Pro</button>
+            <button type="button" class="seg-btn" data-value="pro">Master</button>
+            <button type="button" class="seg-btn" data-value="legend">Champion</button>
+            <button type="button" class="seg-btn" data-value="adaptive">Adaptive</button>
+          </div>
+        </div>
+
+        <div class="setup-group">
+          <label>Match Format</label>
+          <div class="pill-row" id="formatSelector">
+            <button type="button" class="seg-btn active" data-value="bo3">Best of 3</button>
+            <button type="button" class="seg-btn" data-value="bo5">Best of 5</button>
+            <button type="button" class="seg-btn" data-value="arcade">Endless Rally</button>
+          </div>
+        </div>
+
+        <div class="setup-row-2">
+          <div class="setup-group">
+            <label>Table &amp; Ball</label>
+            <div class="pill-row" id="themeSelector">
+              <button type="button" class="seg-btn active" data-value="slate-white">Slate / White</button>
+              <button type="button" class="seg-btn" data-value="forest-orange">Forest / Orange</button>
+            </div>
+          </div>
+          <div class="setup-group">
+            <label>Graphics</label>
+            <div class="pill-row" id="qualitySelector">
+              <button type="button" class="seg-btn active" data-value="high">High</button>
+              <button type="button" class="seg-btn" data-value="performance">Performance</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-summary" id="setupControlsSummary">
+        <span class="ctrl-chip"><kbd>Mouse / WASD</kbd> Move</span>
+        <span class="ctrl-chip"><kbd>Click / Space</kbd> Smash &amp; Serve</span>
+        <span class="ctrl-chip"><kbd>Right Click / Shift</kbd> Chop</span>
+        <span class="ctrl-chip"><kbd>C</kbd> Camera</span>
+      </div>
+
+      <div class="modal-actions landing-actions">
+        <button type="button" class="primary-btn launch-btn" id="btnStartMatch">
+          <span>START MATCH</span>
+          <span class="arrow-icon" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="secondary-btn hidden" id="btnResumeMatch">RESUME</button>
+      </div>
+    </div>
+
+    <div class="arena-showcase-badge" aria-hidden="true">
+      <span class="live-dot"></span>
+      <span>CENTER COURT • LIVE PREVIEW</span>
+    </div>
+  </div>
+
+  <!-- Match Statistics Modal -->
+  <div class="modal-backdrop hidden" id="statsModal">
+    <div class="surface-modal stats-modal" role="dialog" aria-modal="true">
+      <div class="modal-header compact">
+        <h2>MATCH STATISTICS</h2>
+        <button type="button" class="close-x" id="btnCloseStats" aria-label="Close">✕</button>
+      </div>
+      <div class="stats-scoreline" id="statsScoreline"></div>
+      <div class="stats-table" id="statsBody"></div>
+    </div>
+  </div>
+
+  <!-- Match Over / Victory Modal -->
+  <div class="modal-backdrop hidden" id="victoryModal">
+    <div class="surface-modal victory-modal" role="dialog" aria-modal="true">
+      <h2 id="victoryTitle">MATCH COMPLETE</h2>
+      <p class="victory-sub" id="victorySubtitle">Final Set Score</p>
+      <div class="victory-highlights" id="victoryStats"></div>
+      <div class="modal-actions">
+        <button type="button" class="primary-btn" id="btnPlayAgain">PLAY AGAIN</button>
+        <button type="button" class="secondary-btn" id="btnVictorySetup">CHANGE SETUP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal (Triggered by Logo Click) -->
+  <div class="modal-backdrop hidden" id="resetModal">
+    <div class="surface-modal confirm-modal" role="dialog" aria-modal="true">
+      <h3>Reset Match?</h3>
+      <p>Do you want to reset the current match score and rally?</p>
+      <div class="modal-actions">
+        <button type="button" class="primary-btn danger" id="btnConfirmReset">Reset Game</button>
+        <button type="button" class="secondary-btn" id="btnCancelReset">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fallback importmap for static HTTP servers (Live Server, python -m http.server, etc.) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+  <script type="module" src="./src/main.js"></script>
   <script>
-    // Tooltip follow cursor
-    const logo = document.getElementById("gameLogo");
-    const tooltip = document.getElementById("logoTooltip");
-
-    logo.addEventListener("mousemove", (e) => {
-      tooltip.style.left = e.pageX + 15 + "px"; // 15px offset from cursor
-      tooltip.style.top = e.pageY - 10 + "px";  // slightly above cursor
-      tooltip.style.visibility = "visible";
-      tooltip.style.opacity = "1";
-    });
-
-    logo.addEventListener("mouseleave", () => {
-      tooltip.style.visibility = "hidden";
-      tooltip.style.opacity = "0";
-    });
+    if (window.location.protocol === 'file:') {
+      const msg = document.createElement('p');
+      msg.style.cssText = 'color:#c5a059;font-size:12px;margin-top:12px;text-align:center;';
+      msg.textContent = 'Tip: Open via a local server (run "npm start" or Live Server) — browsers block ES modules over file:// URLs.';
+      document.querySelector('.setup-modal')?.appendChild(msg);
+    }
   </script>
 </body>
 </html>
